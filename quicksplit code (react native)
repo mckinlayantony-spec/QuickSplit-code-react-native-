@@ -1,0 +1,53 @@
+import React, { useState } from 'react';
+import { View, Text, TextInput, Button } from 'react-native';
+
+export default function App() {
+
+const [bill, setBill] = useState('');
+const [people, setPeople] = useState('');
+const [tip, setTip] = useState('');
+const [result, setResult] = useState(null);
+
+const calculateSplit = () => {
+let total = parseFloat(bill);
+let persons = parseInt(people);
+let tipAmount = total * (parseFloat(tip)/100);
+
+let final = (total + tipAmount) / persons;
+
+setResult(final.toFixed(2));
+};
+
+return (
+
+<View style={{padding:40}}>
+
+<Text>QuickSplit</Text>
+
+<TextInput
+placeholder="Total Bill"
+keyboardType="numeric"
+onChangeText={setBill}
+/>
+
+<TextInput
+placeholder="Number of People"
+keyboardType="numeric"
+onChangeText={setPeople}
+/>
+
+<TextInput
+placeholder="Tip %"
+keyboardType="numeric"
+onChangeText={setTip}
+/>
+
+<Button title="Calculate" onPress={calculateSplit} />
+
+{result && (
+<Text>Each Person Pays £{result}</Text>
+)}
+
+</View>
+);
+}
